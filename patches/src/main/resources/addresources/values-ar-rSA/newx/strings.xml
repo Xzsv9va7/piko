@@ -149,7 +149,7 @@
     <string name="piko_newx_theme_summary">يحافظ الوضع الافتراضي على ألوان X الأصلية؛ ويتبع Material You ألوان خلفية الشاشة الرئيسية؛ ويستخدم Material You (عالي التباين) خلفيات بيضاء وسوداء؛ ويعيد الوضع تعتيم المظهر الثابت الكلاسيكي.</string>
     <string name="piko_newx_theme_default">الافتراضي</string>
     <string name="piko_newx_theme_material">Material You</string>
-    <string name="piko_newx_theme_contrast">Material You (عالي الباين)</string>
+    <string name="piko_newx_theme_contrast">Material You (عالي التباين)</string>
     <string name="piko_newx_theme_dim">تعتيم</string>
     <string name="piko_newx_dynamic_color_like_title">لون أيقونة المنشور المُعجَب به</string>
     <string name="piko_newx_dynamic_color_like_summary">يستخدم لون التمييز الديناميكي للمنشورات المُعجَب بها. تحذير: هذا يعطّل حركة Lottie للقلب.</string>
@@ -171,6 +171,17 @@
     <string name="piko_newx_media_picker_resolution_button_summary">يعرض الأيقونة التي تفتح اختيار الدقة لكل عنصر من عناصر الوسائط في محدّد تنزيل الوسائط</string>
     <string name="piko_newx_media_picker_thumbnails_title">تحميل الصور المصغّرة للوسائط</string>
     <string name="piko_newx_media_picker_thumbnails_summary">يُحمّل معاينات الصور في محدّد تنزيل الوسائط بدل أيقونات نوع الوسائط</string>
+    <string name="piko_newx_media_picker_layout_title">تخطيط محدّد الوسائط</string>
+    <string name="piko_newx_media_picker_layout_summary">اختر كيفية ترتيب عناصر الوسائط في محدّد تنزيل الوسائط</string>
+    <string name="piko_newx_media_picker_layout_list">قائمة</string>
+    <string name="piko_newx_media_picker_layout_grid">شبكة</string>
+    <string name="piko_newx_media_picker_layout_staggered">متداخل</string>
+    <string name="piko_newx_media_picker_grid_columns_title">أعمدة شبكية</string>
+    <string name="piko_newx_media_picker_grid_columns_summary">عدد الأعمدة في طريقة عرض محدّد تنزيل الوسائط</string>
+    <string name="piko_newx_media_picker_grid_columns_auto">تلقائي</string>
+    <string name="piko_newx_media_picker_grid_columns_2">2 عمود</string>
+    <string name="piko_newx_media_picker_grid_columns_3">3 أعمدة</string>
+    <string name="piko_newx_media_picker_grid_columns_4">4 أعمدة</string>
     <string name="piko_newx_media_picker_merge_button_title">عرض زر الدمج</string>
     <string name="piko_newx_media_picker_merge_button_summary">يعرض زرًا لتنزيل ودمج الصور الفنية المقسّمة في محدّد الوسائط</string>
     <string name="piko_newx_inline_download_image_resolution_title">جودة الصورة</string>
