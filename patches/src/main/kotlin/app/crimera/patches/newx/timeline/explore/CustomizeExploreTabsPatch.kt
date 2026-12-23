@@ -98,7 +98,7 @@ val customizeNewXExploreTabsPatch =
             category(Categories.TIMELINE) {
                 multiChoice(
                     id = "newx.explore.hidden_tabs",
-                    strings = settingStrings("piko_newx_explore_tabs"),
+                    strings = settingStrings("piko_newx_explore_tabs_title", summary = "piko_newx_explore_tabs_summary"),
                     order = 170,
                     defaultValue = emptySet(),
                     rebootApp = true,
