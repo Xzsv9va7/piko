@@ -13,9 +13,10 @@ import app.crimera.patches.common.requireExactlyOne
 import app.crimera.patches.common.valueReachesRegister
 import app.crimera.patches.newx.misc.extension.newXExtensionPatch
 import app.crimera.patches.newx.models.fieldForOutlinedToStringLabel
-import app.crimera.patches.newx.models.patchObjectFieldGetter
+import app.crimera.patches.newx.models.patchObjectAccessorGetter
 import app.crimera.patches.newx.models.requirePublicFields
 import app.crimera.patches.newx.models.requireSingleInstanceField
+import app.crimera.patches.newx.models.resolveFieldAccessor
 import app.crimera.patches.newx.settings.Categories
 import app.crimera.patches.newx.settings.newXSettings
 import app.crimera.patches.newx.utils.Constants.COMPATIBILITY_NEW_X
@@ -127,18 +128,46 @@ val customizeNewXExploreTabsPatch =
     }
 
 private fun patchFieldBridges(model: UrpModel, handoff: ExploreHandoff) {
-    mutableClassDefBy(handoff.urpComponentType).requirePublicFields(listOf(handoff.urpRepoField))
-    mutableClassDefBy(model.timelineType).requirePublicFields(
+    val componentClass = mutableClassDefBy(handoff.urpComponentType)
+    val timelineClass = mutableClassDefBy(model.timelineType)
+    val scribeConfigClass = mutableClassDefBy(model.scribeConfigField.type)
+    componentClass.requirePublicFields(listOf(handoff.urpRepoField))
+    timelineClass.requirePublicFields(
         listOf(model.titleField, model.segmentedIdField, model.scribeConfigField),
     )
-    mutableClassDefBy(model.scribeConfigField.type).requirePublicFields(listOf(model.scribeSectionField))
+    scribeConfigClass.requirePublicFields(listOf(model.scribeSectionField))
 
     val filter = mutableClassDefBy(EXPLORE_TAB_FILTER_DESCRIPTOR)
-    filter.patchObjectFieldGetter("repositoryOf", handoff.urpComponentType, handoff.urpRepoField, OBJECT_DESCRIPTOR)
-    filter.patchObjectFieldGetter("titleOf", model.timelineType, model.titleField, STRING_DESCRIPTOR)
-    filter.patchObjectFieldGetter("segmentedTimelineIdOf", model.timelineType, model.segmentedIdField, STRING_DESCRIPTOR)
-    filter.patchObjectFieldGetter("scribeConfigOf", model.timelineType, model.scribeConfigField, OBJECT_DESCRIPTOR)
-    filter.patchObjectFieldGetter("scribeSectionOf", model.scribeConfigField.type, model.scribeSectionField, STRING_DESCRIPTOR)
+    filter.patchObjectAccessorGetter(
+        "repositoryOf",
+        handoff.urpComponentType,
+        componentClass.resolveFieldAccessor(handoff.urpRepoField, "explore repository"),
+        OBJECT_DESCRIPTOR,
+    )
+    filter.patchObjectAccessorGetter(
+        "titleOf",
+        model.timelineType,
+        timelineClass.resolveFieldAccessor(model.titleField, "timeline title"),
+        STRING_DESCRIPTOR,
+    )
+    filter.patchObjectAccessorGetter(
+        "segmentedTimelineIdOf",
+        model.timelineType,
+        timelineClass.resolveFieldAccessor(model.segmentedIdField, "timeline segmented id"),
+        STRING_DESCRIPTOR,
+    )
+    filter.patchObjectAccessorGetter(
+        "scribeConfigOf",
+        model.timelineType,
+        timelineClass.resolveFieldAccessor(model.scribeConfigField, "timeline scribe config"),
+        OBJECT_DESCRIPTOR,
+    )
+    filter.patchObjectAccessorGetter(
+        "scribeSectionOf",
+        model.scribeConfigField.type,
+        scribeConfigClass.resolveFieldAccessor(model.scribeSectionField, "scribe section"),
+        STRING_DESCRIPTOR,
+    )
 }
 
 private fun resolveUrpModel(): UrpModel {
