@@ -24,6 +24,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      - name: Verify settings string resources
+        run: python3 tools/verify_setting_strings.py
+
       - name: Cache Gradle
         uses: burrunan/gradle-cache-action@v3
 
